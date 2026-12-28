@@ -17,7 +17,7 @@
 
 | Package | Was | Now | Note |
 |---------|-----|-----|------|
-| `axios` | 0.21.0 | 1.20.0 | Major bump; no call sites to migrate (the app uses `fetch` in `src/lib/api.ts`) |
+| `axios` | 0.21.0 | 1.22.0 | Major bump; no call sites to migrate (the app uses `fetch` in `src/lib/api.ts`) |
 | `lodash` | 4.17.15 | ^4.18.1 | In-major |
 | `js-yaml` | 3.13.1 | 4.3.2 | Major bump; no call sites to migrate (nothing imports `js-yaml`), and v4 drops the `argparse@1` → `sprintf-js` chain |
 
@@ -55,6 +55,12 @@ A third `follow-redirects` advisory then landed against 1.16.0–1.16.1: GHSA-mr
 headers can follow cross-origin redirects), fixed in 1.16.2. The lockfile now resolves
 `follow-redirects@1.16.2`; `axios` stays on 1.20.0. Same reachability as above: not on the
 browser code path, cleared as part of the axios chain.
+
+Two advisories then landed against `axios@1.20.0` itself: GHSA-6746-99mh-37fc (CVE-2026-139876,
+high — prototype-polluted `unsubscribe` causes an uncaught exception in fetch signal cleanup, fixed
+in 1.21.0) and GHSA-26pv-57r2-4g6r (CVE-2026-144616, moderate — `allowAbsoluteUrls` bypass with a
+slash-only `baseURL`, fixed in 1.22.0). The pin moved to 1.22.0, still in-major. Neither is
+reachable, because nothing in `frontend/src` imports `axios`.
 
 Residual frontend advisories after remediation are unrelated to this finding: `react-router`
 (fix only in the v7 major). The history below is kept as the demo narrative.
